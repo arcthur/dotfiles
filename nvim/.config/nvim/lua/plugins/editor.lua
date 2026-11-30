@@ -14,6 +14,13 @@ return {
     },
   },
 
+  -- Edit search results directly in the quickfix window.
+  {
+    "stevearc/quicker.nvim",
+    ft = "qf",
+    opts = {},
+  },
+
   -- File explorer (nvim-tree)
   {
     "nvim-tree/nvim-tree.lua",
