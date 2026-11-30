@@ -42,11 +42,11 @@ return {
         },
         filters = {
           dotfiles = false,
+          git_ignored = false,
           custom = { "^\\.git$", "^node_modules$", "^\\.cache$" }, -- vim regex; ".git" would also hide .github
         },
         git = {
           enable = true,
-          ignore = false,
         },
         actions = {
           open_file = {

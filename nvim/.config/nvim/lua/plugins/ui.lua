@@ -49,7 +49,6 @@ return {
           mini = { enabled = true },
           nvimtree = true,
           telescope = { enabled = true },
-          treesitter = true,
           treesitter_context = true,
           which_key = true,
         },

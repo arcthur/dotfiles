@@ -52,7 +52,6 @@ return {
         ["<C-f>"] = { "scroll_documentation_down", "fallback" },
       },
       appearance = {
-        use_nvim_cmp_as_default = true,
         nerd_font_variant = "mono",
         kind_icons = icons.kind,
       },
@@ -85,9 +84,9 @@ return {
               prefix_min_len = 3,
               backend = {
                 use = "gitgrep-or-ripgrep",
+                context_size = 3,
                 ripgrep = {
                   max_filesize = "200K",
-                  context_size = 3,
                   additional_rg_options = { "--max-count=5" },
                 },
               },

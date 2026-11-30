@@ -81,9 +81,7 @@ return {
         desc = "Search in file",
       },
     },
-    opts = {
-      headerMaxWidth = 80,
-    },
+    opts = {},
   },
 
   -- Persistence: Session management
@@ -118,12 +116,14 @@ return {
 
   -- Smart-splits: Unified tmux/neovim navigation
   {
-    "mrjones2014/smart-splits.nvim",
-    event = "VeryLazy", -- Load after UI, but before user interaction
+    "smart-splits-nvim/smart-splits.nvim",
+    lazy = false,
+    dependencies = { "smart-splits-nvim/backend-tmux" },
     opts = {
       ignored_filetypes = { "NvimTree", "neo-tree", "qf" },
       ignored_buftypes = { "nofile", "quickfix", "prompt", "terminal" },
-      at_edge = "stop",
+      move = { at_edge = "stop" },
+      mux = { backend = vim.env.TMUX and "smart-splits-backend-tmux" or nil },
     },
     keys = {
       -- Navigation

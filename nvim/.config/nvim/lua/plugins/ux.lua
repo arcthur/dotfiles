@@ -94,20 +94,14 @@ return {
 
       require("alpha").setup(dashboard.opts)
 
-      -- Update footer after lazy loads
+      -- Startup time is available after the first UI attaches.
       vim.api.nvim_create_autocmd("User", {
-        pattern = "LazyDone",
+        pattern = "LazyVimStarted",
+        once = true,
         callback = function()
-          local stats = require("lazy").stats()
-          local ms = (math.floor(stats.startuptime * 100 + 0.5) / 100)
-          dashboard.section.footer.val = "  Neovim loaded "
-            .. stats.loaded
-            .. "/"
-            .. stats.count
-            .. " plugins in "
-            .. ms
-            .. "ms"
-          pcall(vim.cmd.AlphaRedraw)
+          if vim.bo.filetype == "alpha" then
+            vim.cmd.AlphaRedraw()
+          end
         end,
       })
     end,
@@ -151,8 +145,8 @@ return {
         end,
         desc = "Previous todo comment",
       },
-      { "<leader>xt", "<cmd>TodoTrouble<CR>", desc = "Todo (Trouble)" },
-      { "<leader>xT", "<cmd>TodoTrouble keywords=TODO,FIX,FIXME<CR>", desc = "Todo/Fix/Fixme (Trouble)" },
+      { "<leader>xt", "<cmd>Trouble todo<CR>", desc = "Todo (Trouble)" },
+      { "<leader>xT", "<cmd>Trouble todo filter.tag={TODO,FIX,FIXME}<CR>", desc = "Todo/Fix/Fixme (Trouble)" },
       { "<leader>ft", "<cmd>TodoTelescope<CR>", desc = "Find todos" },
     },
   },
