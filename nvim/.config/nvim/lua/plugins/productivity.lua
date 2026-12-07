@@ -114,16 +114,14 @@ return {
     },
   },
 
-  -- Smart-splits: Unified tmux/neovim navigation
+  -- Smart-splits: Neovim split navigation and resizing
   {
     "smart-splits-nvim/smart-splits.nvim",
     lazy = false,
-    dependencies = { "smart-splits-nvim/backend-tmux" },
     opts = {
       ignored_filetypes = { "NvimTree", "neo-tree", "qf" },
       ignored_buftypes = { "nofile", "quickfix", "prompt", "terminal" },
       move = { at_edge = "stop" },
-      mux = { backend = vim.env.TMUX and "smart-splits-backend-tmux" or nil },
     },
     keys = {
       -- Navigation

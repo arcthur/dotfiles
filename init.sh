@@ -27,7 +27,6 @@ STOW_PACKAGES=(
     nvim
     homebrew
     topgrade
-    tmux
     zsh
     ghostty
     codex
@@ -282,25 +281,6 @@ install_zsh4monkey() {
     success "zsh4monkey installed"
 }
 
-install_tpm() {
-    local tpm_path="${XDG_DATA_HOME:-$HOME/.local/share}/tmux/plugins/tpm"
-
-    if [[ -d "$tpm_path" ]]; then
-        success "TPM (Tmux Plugin Manager) already installed"
-        return 0
-    fi
-
-    if [[ "$DRY_RUN" == true ]]; then
-        info "[dry-run] Would install TPM"
-        return 0
-    fi
-
-    info "Installing TPM (Tmux Plugin Manager)..."
-    mkdir -p "$(dirname "$tpm_path")"
-    git clone https://github.com/tmux-plugins/tpm "$tpm_path"
-    success "TPM installed (run prefix+I in tmux to install plugins)"
-}
-
 install_claude_code() {
     if command -v claude &>/dev/null; then
         success "Claude Code already installed"
@@ -548,7 +528,6 @@ main() {
     install_brew_packages
     install_devbox
     install_zsh4monkey
-    install_tpm
     install_claude_code
     install_paneru
 

@@ -27,11 +27,10 @@ Opinionated dotfiles for a macOS development workstation.
 - `brew bundle` (installs packages from the default Brewfile location)
 - Devbox
 - zsh4monkey (zsh framework)
-- TPM (Tmux Plugin Manager)
 - Claude Code (native installer)
 
 **Phase 3: Stow Dotfiles**
-- homebrew, bat, git, nvim, topgrade, tmux, zsh
+- homebrew, bat, git, nvim, topgrade, zsh
 - ghostty, codex, aerospace, paneru
 
 **Phase 4: Post-install Setup**
@@ -52,8 +51,7 @@ Opinionated dotfiles for a macOS development workstation.
 | `nvim` | Neovim with lazy.nvim |
 | `homebrew` | Brewfile config (bundle packages) |
 | `topgrade` | System upgrade tool |
-| `tmux` | Terminal multiplexer |
-| `zsh` | Shell config with zsh4monkey |
+| `zsh` | Shell config with zsh4monkey ([keybindings](zsh/cheatsheet.md)) |
 | `ghostty` | Terminal emulator |
 | `codex` | Shared engineering instructions (`AGENTS.md`, also linked as Claude `CLAUDE.md`) |
 | `aerospace` | macOS tiling window manager |
@@ -103,7 +101,7 @@ This setup follows XDG Base Directory specification:
 ```
 XDG_CONFIG_HOME  ~/.config      # Configuration files
 XDG_CACHE_HOME   ~/.cache       # Non-essential cached data
-XDG_DATA_HOME    ~/.local/share # Application data (e.g., TPM plugins)
+XDG_DATA_HOME    ~/.local/share # Application data
 ```
 
 ## Uninstall

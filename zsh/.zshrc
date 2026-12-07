@@ -12,7 +12,7 @@ export XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
 
 zstyle ':z4m:bindkey' keyboard  'mac'
 
-# Don't start tmux automatically.
+# Disable automatic installation and startup of the terminal multiplexer.
 zstyle ':z4m:' start-tmux 'no'
 
 # Syntax highlighting backend (built-in vendor: fast|none).

@@ -58,7 +58,7 @@ outer.right = 2
 20 = 'secondary'
 
 # ==============================================================================
-# PREFIX MODE (ctrl+b as prefix, like tmux)
+# PREFIX MODE (ctrl+b as prefix)
 # ==============================================================================
 
 [mode.main.binding]

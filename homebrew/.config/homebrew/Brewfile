@@ -9,7 +9,6 @@ tap "xoshbin/asyar"
 # Terminal
 brew "bash"         # Bourne-Again Shell (modern version)
 brew "zsh"          # Z shell
-brew "tmux"         # terminal workspace
 
 # Modern CLI Replacements
 brew "aria2"        # Resuming download util (better wget)
