@@ -1,6 +1,6 @@
 [misc]
 assume_yes = true
-no_retry = true
+ask_retry = false
 pre_sudo = false
 cleanup = true
 
