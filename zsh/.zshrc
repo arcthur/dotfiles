@@ -106,6 +106,7 @@ path=(
   # User
   $HOME/bin(N)
   $HOME/.moon/bin(N)
+  ${PNPM_HOME:-$XDG_DATA_HOME/pnpm}/bin
   $path
 )
 
@@ -115,6 +116,9 @@ path=(
 
 export EDITOR=${EDITOR:-nvim}
 export VISUAL=${VISUAL:-$EDITOR}
+
+# Use the Homebrew Grok CLI and prevent "cursor agent" from reinstalling the legacy CLI.
+export CURSOR_CLI_BLOCK_CURSOR_AGENT=true
 
 export FZF_DEFAULT_OPTS="--reverse --multi \
 --bind=ctrl-u:preview-half-page-up,ctrl-d:preview-half-page-down"
@@ -300,7 +304,8 @@ fi
 
 # mise (replaces fnm/pyenv/goenv)
 if (( $+commands[mise] )); then
-  _cached_eval mise mise "mise activate zsh"
+  # Activation embeds the current PATH, so it cannot be reused across shells.
+  eval "$(command mise activate zsh)"
 fi
 
 unset _zsh_cache

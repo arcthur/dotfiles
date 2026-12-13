@@ -11,6 +11,7 @@ disable = [
   "nix",         # Use `nix upgrade-nix` instead of nix-env
   "gem",         # Apple system Ruby 2.6; no Ruby development
   "ruby_gems",   # Do not sudo-upgrade the system RubyGems
+  "cursor_agent", # Grok CLI is managed by the grok-build cask
 ]
 
 [brew]
